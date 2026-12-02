@@ -436,7 +436,8 @@
         <ul>
             <li> CreateCircle: objectID, label, [initial_x, initial_y] <br>
                 <ul>
-                    <li> objectID: Non-negative integer that represents the ID of this object. Must be different from any
+                    <li> objectID: Non-negative integer that represents the ID of this object. Must be different from
+                        any
                         ID currently active. Should be as small as possible for better performance.
                     </li>
                     <li> label: the label that appears in the middle of the circle. It may contain end of line (\n)
@@ -450,31 +451,37 @@
             <li> CreateRectangle: objectID, label, width, height, [initial_x, initial_y, xJustify, yJustify,
                 backgroundColor, foregroundColor]
                 <ul>
-                    <li> objectID: Non-negative integer that represents the ID of this object. Must be different from any
+                    <li> objectID: Non-negative integer that represents the ID of this object. Must be different from
+                        any
                         ID currently active. Should be as small as possible for better performance.
                     </li>
 
                     <li> label: the label that appears in the middle of the rectangle. It may contain end of line (\n)
                         characters,
-                        which allows you to place a multi-line label in the rectangle. Labels are centered in rectangles.
+                        which allows you to place a multi-line label in the rectangle. Labels are centered in
+                        rectangles.
                     </li>
                     <li> width: The width of the rectangle, in pixels</li>
                     <li> height: The height of the rectangle, in pixels</li>
                     <li> initial_x: (optional, defaults to 0) the initial x position of the rectangle</li>
                     <li> initial_y: (optional, defaults to 0) the initial u position of the rectangle</li>
-                    <li> xJustify: (optional, defaults to "center"). One of "center", "left", "right" -- If the rectangle is
+                    <li> xJustify: (optional, defaults to "center"). One of "center", "left", "right" -- If the
+                        rectangle is
                         at location (x, y),
                         does x stand for the left, center, or right of the rectangle
                     </li>
-                    <li> yJustify: (optional, defaults to "center"). One of "center", "top", "bottom" -- If the rectangle is
+                    <li> yJustify: (optional, defaults to "center"). One of "center", "top", "bottom" -- If the
+                        rectangle is
                         at location (x,y0 does
                         y stand for the top, center, or bottom of the rectangle
                     </li>
-                    <li> foregroundColor: The initial color of the foreground of the rectangle, using string representations
+                    <li> foregroundColor: The initial color of the foreground of the rectangle, using string
+                        representations
                         of HTML colors ("#FF0000" for red, "#00FF00" for green,
                         and so on). Defaults to black
                     </li>
-                    <li> backgroundColor: The initial color of the background of the rectangle, using HTML colors (#FF0000
+                    <li> backgroundColor: The initial color of the background of the rectangle, using HTML colors
+                        (#FF0000
                         for red, #00FF00 for green,
                         and so on). Defaults to white.
                     </li>
@@ -518,12 +525,14 @@
                         initial_y: (optional, defaults to 0) the initial y position of the label
                     </li>
                     <li>
-                        centered: (optional, defaults to true) true or 1 if the label should be centered, false or 0 if it should not.
+                        centered: (optional, defaults to true) true or 1 if the label should be centered, false or 0 if
+                        it should not.
                     </li>
                 </ul>
             </li>
 
-            <li> CreateLinkedList: objectID, label, width, height, [initial_x, initial_y, linkPercent, verticalOrientation, linkPosEnd, numLabels]
+            <li> CreateLinkedList: objectID, label, width, height, [initial_x, initial_y, linkPercent,
+                verticalOrientation, linkPosEnd, numLabels]
                 <br>
                 <ul>
                     <li> objectID: Non-negative integer that represents the ID of this object. Must be different from
@@ -553,30 +562,36 @@
                 </ul>
 
             <li>
-                CreateBTreeNode: objectID, widthPerLabel, height, numLabels, initial_x, initial_y, backgroundColor, foregroundColor
+                CreateBTreeNode: objectID, widthPerLabel, height, numLabels, initial_x, initial_y, backgroundColor,
+                foregroundColor
                 <br>
                 Somewhat special-purpose animated object created for B-Trees. Single rectangle containing any number of
                 labels, with no dividing
-                lines between the labels. Edges can be attached between each label, and to the left of the leftmost label,
+                lines between the labels. Edges can be attached between each label, and to the left of the leftmost
+                label,
                 and to the right of the rightmost
                 label. See the B-Tree and B+ Tree visualizations for examples.
                 <br>
                 <ul>
-                    <li> objectID: Non-negative integer that represents the ID of this object. Must be different from any
+                    <li> objectID: Non-negative integer that represents the ID of this object. Must be different from
+                        any
                         ID currently active. Should be as small as possible for better performance.
                     </li>
-                    <li> widthPerLabel: The width of the B-Tree node is the number of labels * the width per label. Value is
+                    <li> widthPerLabel: The width of the B-Tree node is the number of labels * the width per label.
+                        Value is
                         in pixels.
                     </li>
                     <li> height: Height of the B-Tree node in pixels</li>
                     <li> numLabels: The number of labels in the B-Tree node.</li>
                     <li> initial_x: The initial x position of the B-Tree node</li>
                     <li> initial_y: The initial y position of the B-Tree node</li>
-                    <li> backgroundColor: The initial color of the background of the rectangle, using HTML colors (#FF0000
+                    <li> backgroundColor: The initial color of the background of the rectangle, using HTML colors
+                        (#FF0000
                         for red, #00FF00 for green,
                         and so on)
                     </li>
-                    <li> backgroundColor: The initial color of the foreground of the rectangle, using HTML colors (#FF0000
+                    <li> backgroundColor: The initial color of the foreground of the rectangle, using HTML colors
+                        (#FF0000
                         for red, #00FF00 for green,
                         and so on)
                     </li>
@@ -587,13 +602,17 @@
                 Delete: objectID
                 <br>
                 <ul>
-                    <li> objectID: The ID of the object to delete. All edges incident on this object will be removed. (If
+                    <li> objectID: The ID of the object to delete. All edges incident on this object will be removed.
+                        (If
                         the delete is undone, then
-                        all such edges will be restored). Once an Animated Element has been deleted, its ID is free to be
+                        all such edges will be restored). Once an Animated Element has been deleted, its ID is free to
+                        be
                         used again.
-                        Note that overly complicated ID management (which is really memory management, since IDs are just
+                        Note that overly complicated ID management (which is really memory management, since IDs are
+                        just
                         indices into a
-                        "memory array" of active animated objects) is not necessarily recommended, since it can lead to some
+                        "memory array" of active animated objects) is not necessarily recommended, since it can lead to
+                        some
                         subtle bugs.
                 </ul>
             </li>
@@ -694,7 +713,8 @@
             <li>
                 SetAlpha: objectID
                 <br>
-                Sets the alpha (transparency) of the object. 0 is completely transparent, 1 is completely opaque. Works for
+                Sets the alpha (transparency) of the object. 0 is completely transparent, 1 is completely opaque. Works
+                for
                 all objects.
                 <ul>
                     <li>
@@ -743,9 +763,11 @@
                         thrown
                     </li>
                     <li> newColor: The new color to set. As with all colors, should be an HTML color string</li>
-                    <li> textIndex: (optional, defaults to 0) If the object contain multiple labels (such as a linked-list
+                    <li> textIndex: (optional, defaults to 0) If the object contain multiple labels (such as a
+                        linked-list
                         node,
-                        or a B-Tree node) determine which label to change the color of. If the object only has one label,
+                        or a B-Tree node) determine which label to change the color of. If the object only has one
+                        label,
                         this parameter
                         is ignored.
                     </li>
@@ -793,7 +815,8 @@
                         object1ID: The ID of the object to move. The object must exist, or an exception will be thrown
                     </li>
                     <li>
-                        object2ID: The ID of the object used to align object1. The object must exist, or an exception will be thrown
+                        object2ID: The ID of the object used to align object1. The object must exist, or an exception
+                        will be thrown
                     </li>
                 </ul>
             </li>
@@ -808,7 +831,8 @@
                         object1ID: The ID of the object to move. The object must exist, or an exception will be thrown
                     </li>
                     <li>
-                        object2ID: The ID of the object used to align object1. The object must exist, or an exception will be thrown
+                        object2ID: The ID of the object used to align object1. The object must exist, or an exception
+                        will be thrown
                     </li>
                 </ul>
             </li>
@@ -822,7 +846,8 @@
                     <li>
                         object1ID: The ID of the object to move. The object must exist, or an exception will be thrown
                     </li>
-                    <li> object2ID: The ID of the object used to align object1. The object must exist, or an exception will
+                    <li> object2ID: The ID of the object used to align object1. The object must exist, or an exception
+                        will
                         be
                         thrown
                     </li>
@@ -838,7 +863,8 @@
                     <li> object1ID: The ID of the object to move. The object must exist, or an exception will be
                         thrown
                     </li>
-                    <li> object2ID: The ID of the object used to align object1. The object must exist, or an exception will
+                    <li> object2ID: The ID of the object used to align object1. The object must exist, or an exception
+                        will
                         be
                         thrown
                     </li>
@@ -868,7 +894,8 @@
                     <li> linkColor: (optional, defaults to "#000000") The color of the edge</li>
                     <li> linkColor: (optional, defaults to false) true for a directed edge, false for an undirected edge
                     </li>
-                    <li> curve: (optional, defaults to 0.0) The "curviness" of the edge. 0.0 is perfectly straight, positive
+                    <li> curve: (optional, defaults to 0.0) The "curviness" of the edge. 0.0 is perfectly straight,
+                        positive
                         values
                         arc to the right, negative values arc to the left.
                     </li>
@@ -880,9 +907,11 @@
                         costs in graphs)
                     </li>
                     <li> anchorPosition (optional, defaults to 0) If the edge could have more than one attachment
-                        position at the "from" node, (currently only used for B-Tree nodes, but could well be expanded to
+                        position at the "from" node, (currently only used for B-Tree nodes, but could well be expanded
+                        to
                         things like
-                        doubly-linked lists) the index of the attachment position to use. Ignored for animated objects that
+                        doubly-linked lists) the index of the attachment position to use. Ignored for animated objects
+                        that
                         do not have multiple attachment positions
                     </li>
                 </ul>
@@ -1353,7 +1382,8 @@ function SimpleStack( ...
         &lt;script type = "text/javascript" src = "AnimationLibrary/ObjectManager.js"&gt; &lt;/script&gt;
         &lt;script type = "text/javascript" src = "AnimationLibrary/AnimationMain.js"&gt; &lt;/script&gt;
         &lt;script type = "text/javascript" src = "AlgorithmLibrary/Algorithm.js"&gt; &lt;/script&gt;
-        &lt;script type = "text/javascript" src = "<span style="color: red;">Place path to your JavaScript file here</span>"&gt; &lt;/script&gt;
+        &lt;script type = "text/javascript" src = "<span
+        style="color: red;">Place path to your JavaScript file here</span>"&gt; &lt;/script&gt;
      &lt;/head&gt; 
     
     &lt;body onload="init();" class="VisualizationMainPage"&gt;
