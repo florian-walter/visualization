@@ -234,8 +234,6 @@ BFS.prototype.enableUI = function(event)
 {			
 	this.startField.disabled = false;
 	this.startButton.disabled = false;
-	this.startButton
-	
 	
 	BFS.superclass.enableUI.call(this,event);
 }

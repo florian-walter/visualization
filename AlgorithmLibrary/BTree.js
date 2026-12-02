@@ -407,7 +407,7 @@ BTree.prototype.deleteTree = function(tree)
 			{
 				this.cmd("Disconnect", tree.graphicID, tree.children[i].graphicID);
 				this.deleteTree(tree.children[i]);
-				tree.children[i] == null;
+				tree.children[i] = null;
 			}
 		}
 		this.cmd("Delete", tree.graphicID);

@@ -409,8 +409,6 @@ DijkstraPrim.prototype.enableUI = function(event)
 {			
 	this.startField.disabled = false;
 	this.startButton.disabled = false;
-	this.startButton
-	
 	
 	DijkstraPrim.superclass.enableUI.call(this,event);
 }

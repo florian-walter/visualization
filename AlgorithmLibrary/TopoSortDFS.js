@@ -56,7 +56,7 @@ TopoSortDFS.F_X_POS_LARGE = [560, 660, 760, 860,
 
 
 
-TopoSortDFS.D_Y_POS_LARGE = [037, 037, 037, 037,
+TopoSortDFS.D_Y_POS_LARGE = [37, 37, 37, 37,
 									137, 137, 137,
 									237, 237, 237, 237, 
 									337, 337, 337, 

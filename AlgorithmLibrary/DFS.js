@@ -236,8 +236,6 @@ DFS.prototype.enableUI = function(event)
 {			
 	this.startField.disabled = false;
 	this.startButton.disabled = false;
-	this.startButton
-	
 	
 	DFS.superclass.enableUI.call(this,event);
 }

@@ -561,7 +561,7 @@ LeftistHeapNode.prototype.disconnectFromParent = function()
 		}
 		else if (this.parent.left === this)
 		{
-			this.parent.left == null;
+			this.parent.left = null;
 		}		
 	}
 }
