@@ -110,11 +110,10 @@ AVL.prototype.reset = function()
 
 AVL.prototype.insertCallback = function(event)
 {
-	var insertedValue = this.insertField.value;
+	let insertedValue = this.insertField.value;
 	// Get text value
 	insertedValue = this.normalizeNumber(insertedValue, 4);
-	if (insertedValue != "")
-	{
+	if (insertedValue !== "") {
 		// set text value
 		this.insertField.value = "";
 		this.implementAction(this.insertElement.bind(this), insertedValue);
@@ -123,9 +122,8 @@ AVL.prototype.insertCallback = function(event)
 
 AVL.prototype.deleteCallback = function(event)
 {
-	var deletedValue = this.deleteField.value;
-	if (deletedValue != "")
-	{
+	let deletedValue = this.deleteField.value;
+	if (deletedValue !== "") {
 		deletedValue = this.normalizeNumber(deletedValue, 4);
 		this.deleteField.value = "";
 		this.implementAction(this.deleteElement.bind(this),deletedValue);		

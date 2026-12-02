@@ -156,8 +156,7 @@ ChangeCoordinate3D.TRANSFORMED_POINT_COLORS = ["#990000", "#009900", "#000099"]
 
 ChangeCoordinate3D.VECTOR_COLOR = "#FF0000";
 
-ChangeCoordinate3D.VERTEX_WIDTH = 3;
-ChangeCoordinate3D.VERTEX_HEIGHT = ChangeCoordinate3D.VERTEX_WIDTH;
+ChangeCoordinate3D.VERTEX_WIDTH = ChangeCoordinate3D.VERTEX_HEIGHT = 3;
 
 ChangeCoordinate3D.prototype.init = function(am, w, h)
 {

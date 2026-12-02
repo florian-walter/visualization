@@ -124,8 +124,7 @@ ChangeCoordinate2D.TRANSFORMED_POINT_COLORS = ["#990000", "#009900", "#000099"]
 
 ChangeCoordinate2D.VECTOR_COLOR = "#FF0000";
 
-ChangeCoordinate2D.VERTEX_WIDTH = 3;
-ChangeCoordinate2D.VERTEX_HEIGHT = ChangeCoordinate2D.VERTEX_WIDTH;
+ChangeCoordinate2D.VERTEX_WIDTH = ChangeCoordinate2D.VERTEX_HEIGHT = 3;
 
 ChangeCoordinate2D.prototype.init = function(am, w, h)
 {

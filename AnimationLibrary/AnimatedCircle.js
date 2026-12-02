@@ -67,13 +67,13 @@ AnimatedObject.prototype.setWidth = function(newWidth)
 
 AnimatedCircle.prototype.getHeadPointerAttachPos = function(fromX, fromY)
 {
-	var xVec = fromX - this.x;
-	var yVec = fromY - this.y;
-	var len  = Math.sqrt(xVec * xVec + yVec*yVec);
-	if (len == 0)
-	{
+	const xVec = fromX - this.x;
+	const yVec = fromY - this.y;
+	const len  = Math.sqrt(xVec * xVec + yVec*yVec);
+
+	if (len === 0)
 		return [this.x, this.y];
-	}
+
 	return [this.x+(xVec/len)*(this.radius), this.y +(yVec/len)*(this.radius)];
 }
 
@@ -114,64 +114,48 @@ AnimatedCircle.prototype.draw = function(ctx)
 	ctx.fillStyle = this.foregroundColor;
 	
 	var strList = this.label.split("\n");
-	if (strList.length == 1)
-	{
-             if (this.highlightIndexDirty && this.highlightIndex != -1)
-             {
-                  this.leftWidth = ctx.measureText(this.label.substring(0,this.highlightIndex)).width;
-                  this.centerWidth = ctx.measureText(this.label.substring(this.highlightIndex, this.highlightIndex+1)).width;
-                  this.textWidth = ctx.measureText(this.label).width;
-                  this.highlightIndexDirty = false;
-             }
-             if (this.highlightIndex != -1 && this.highlightIndex < this.label.length) //this.highlightIndex < this.label.length)
-             {
-                     var  startingXForHighlight = this.x - this.textWidth / 2;
-    	             ctx.textAlign = 'left';
-                    var leftStr = this.label.substring(0, this.highlightIndex);
-                    var highlightStr = this.label.substring(this.highlightIndex, this.highlightIndex + 1)
-                    var rightStr = this.label.substring(this.highlightIndex + 1)
-                    ctx.fillText(leftStr, startingXForHighlight, this.y)
- 	            ctx.strokeStyle = "#FF0000";
-	            ctx.fillStyle = "#FF0000";
-                    ctx.fillText(highlightStr, startingXForHighlight + this.leftWidth, this.y)
+	if (strList.length === 1) {
+		 if (this.highlightIndexDirty && this.highlightIndex !== -1) {
+			  this.leftWidth = ctx.measureText(this.label.substring(0,this.highlightIndex)).width;
+			  this.centerWidth = ctx.measureText(this.label.substring(this.highlightIndex, this.highlightIndex+1)).width;
+			  this.textWidth = ctx.measureText(this.label).width;
+			  this.highlightIndexDirty = false;
+		 }
 
+		 if (this.highlightIndex !== -1 && this.highlightIndex < this.label.length) //this.highlightIndex < this.label.length)
+		 {
+			var  startingXForHighlight = this.x - this.textWidth / 2;
+			ctx.textAlign = 'left';
+			var leftStr = this.label.substring(0, this.highlightIndex);
+			var highlightStr = this.label.substring(this.highlightIndex, this.highlightIndex + 1)
+			var rightStr = this.label.substring(this.highlightIndex + 1)
+			ctx.fillText(leftStr, startingXForHighlight, this.y)
+			ctx.strokeStyle = "#FF0000";
+			ctx.fillStyle = "#FF0000";
+			ctx.fillText(highlightStr, startingXForHighlight + this.leftWidth, this.y)
 
-	            ctx.strokeStyle = this.labelColor;
-	            ctx.fillStyle = this.labelColor;
-                    ctx.fillText(rightStr, startingXForHighlight + this.leftWidth + this.centerWidth, this.y)
+			ctx.strokeStyle = this.labelColor;
+			ctx.fillStyle = this.labelColor;
+			ctx.fillText(rightStr, startingXForHighlight + this.leftWidth + this.centerWidth, this.y)
+		} else {
+			ctx.fillText(this.label, this.x, this.y);
+		}
+	} else if (strList.length % 2 === 0) {
+		const mid = strList.length / 2;
 
-
-
-              }
-              else
-              {
-	    	   ctx.fillText(this.label, this.x, this.y); 		
-              }
-	}
-	else if (strList.length % 2 == 0)
-	{
-		var i;
-		var mid = strList.length / 2;
-		for (i = 0; i < strList.length / 2; i++)
-		{
+		for (let i = 0; i < strList.length / 2; i++) {
 			ctx.fillText(strList[mid - i - 1], this.x, this.y - (i + 0.5) * 12);
 			ctx.fillText(strList[mid + i], this.x, this.y + (i + 0.5) * 12);
-			
 		}		
-	}
-	else
-	{
-		var mid = (strList.length - 1) / 2;
-		var i;
+	} else {
+		const mid = (strList.length - 1) / 2;
 		ctx.fillText(strList[mid], this.x, this.y);
-		for (i = 0; i < mid; i++)
-		{
+
+		for (let i = 0; i < mid; i++) {
 			ctx.fillText(strList[mid - (i + 1)], this.x, this.y - (i + 1) * 12);			
 			ctx.fillText(strList[mid + (i + 1)], this.x, this.y + (i + 1) * 12);			
 		}
-		
 	}
-
 }
 
 

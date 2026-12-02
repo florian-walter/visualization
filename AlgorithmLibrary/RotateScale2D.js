@@ -79,8 +79,7 @@ RotateScale2D.TRANSFORMED_EDGE_COLOR = "#66FF66";
 
 RotateScale2D.VECTOR_COLOR = "#FF0000";
 
-RotateScale2D.VERTEX_WIDTH = 3;
-RotateScale2D.VERTEX_HEIGHT = RotateScale2D.VERTEX_WIDTH;
+RotateScale2D.VERTEX_WIDTH = RotateScale2D.VERTEX_HEIGHT = 3;
 
 RotateScale2D.prototype.init = function(am, w, h)
 {

@@ -118,8 +118,7 @@ RotateScale3D.TRANSFORMED_EDGE_COLOR = "#66FF66";
 
 RotateScale3D.VECTOR_COLOR = "#FF0000";
 
-RotateScale3D.VERTEX_WIDTH = 3;
-RotateScale3D.VERTEX_HEIGHT = RotateScale3D.VERTEX_WIDTH;
+RotateScale3D.VERTEX_WIDTH = RotateScale3D.VERTEX_HEIGHT = 3;
 
 RotateScale3D.prototype.init = function(am, w, h)
 {

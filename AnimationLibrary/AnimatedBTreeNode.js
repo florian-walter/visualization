@@ -27,8 +27,8 @@
 
 function AnimatedBTreeNode(id, widthPerElem, h, numElems,  fillColor, edgeColor)
 {
-	fillColor = (fillColor == undefined)? "#FFFFFF" : fillColor;
-	edgeColor = (edgeColor == undefined)? "#000000" : edgeColor;
+	fillColor = fillColor ?? "#FFFFFF";
+	edgeColor = edgeColor ?? "#000000";
 	this.init(id, widthPerElem, h, numElems,  fillColor, edgeColor);
 }
 
@@ -130,7 +130,7 @@ AnimatedBTreeNode.prototype.draw = function(context)
 	var startY;
 	
 	startX = this.left();
-	if (startX == NaN)
+	if (isNaN(startX))
 	{
 		startX  = 0;
 	}
@@ -201,18 +201,13 @@ AnimatedBTreeNode.prototype.setForegroundColor = function(newColor)
 // TODO:  Kill the magic numbers here
 AnimatedBTreeNode.prototype.getTailPointerAttachPos = function(fromX, fromY, anchor)
 {
-	if (anchor == 0)
-	{
+	if (anchor === 0)
 		return [this.left() + AnimatedBTreeNode.EDGE_POINTER_DISPLACEMENT, this.y];
-	}
-	else if (anchor == this.numLabels)
-	{
-		return [this.right() - AnimatedBTreeNode.EDGE_POINTER_DISPLACEMENT, this.y];	
-	}
-	else
-	{
-		return [this.left() + anchor * this.widthPerElement, this.y]
-	}
+
+	if (anchor === this.numLabels)
+		return [this.right() - AnimatedBTreeNode.EDGE_POINTER_DISPLACEMENT, this.y];
+
+	return [this.left() + anchor * this.widthPerElement, this.y]
 }
 
 
@@ -246,26 +241,26 @@ AnimatedBTreeNode.prototype.createUndoDelete = function()
 
 AnimatedBTreeNode.prototype.getTextColor = function(textIndex)
 {
-	textIndex = (textIndex == undefined) ? 0 : textIndex;
+	textIndex = textIndex ?? 0;
 	return this.labelColors[textIndex];
 }
 
 AnimatedBTreeNode.prototype.getText = function(index)
 {
-	index = (index == undefined) ? 0 : index;
+	index = index ?? 0;
 	return this.labels[index];
 }
 
 AnimatedBTreeNode.prototype.setTextColor = function(color, textIndex)
 {
-	textIndex = (textIndex == undefined) ? 0 : textIndex;
+	textIndex = textIndex ?? 0;
 	this.labelColors[textIndex] = color;
 }
 
 
 AnimatedBTreeNode.prototype.setText = function(newText, textIndex)
 {
-	textIndex = (textIndex == undefined) ? 0 : textIndex;
+	textIndex = textIndex ?? 0;
 	this.labels[textIndex] = newText;
 }
 
