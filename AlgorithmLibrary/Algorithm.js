@@ -24,6 +24,267 @@
 // authors and should not be interpreted as representing official policies, either expressed
 // or implied, of the University of San Francisco
 
+class AbstractAlgorithm {
+	animationManager = null;
+	canvasWidth = 0;
+	canvasHeight = 0;
+	actionHistory = []
+	recordAnimation = true
+	commands = []
+
+	constructor(am, w, h) {
+		this.animationManager = am;
+		am.addListener("AnimationStarted", this, this.disableUI);
+		am.addListener("AnimationEnded", this, this.enableUI);
+		am.addListener("AnimationUndo", this, this.undo);
+		this.canvasWidth = w;
+		this.canvasHeight = h;
+
+		//this.actionHistory = [];
+		//this.recordAnimation = true;
+		//this.commands = []
+	}
+
+	setCodeAlpha(code, newAlpha) {
+		for (let i = 0; i < code.length; i++) {
+			for (let j = 0; j < code[i].length; j++) {
+				this.cmd("SetAlpha", code[i][j], newAlpha);
+			}
+		}
+	}
+
+	addCodeToCanvasBase(code, start_x, start_y, line_height, standard_color, layer) {
+		layer = typeof layer !== 'undefined' ? layer : 0;
+		let codeID = Array(code.length);
+		for (let i = 0; i < code.length; i++) {
+			codeID[i] = new Array(code[i].length);
+			for (let j = 0; j < code[i].length; j++) {
+				codeID[i][j] = this.nextIndex++;
+				this.cmd("CreateLabel", codeID[i][j], code[i][j], start_x, start_y + i * line_height, 0);
+				this.cmd("SetForegroundColor", codeID[i][j], standard_color);
+				this.cmd("SetLayer", codeID[i][j], layer);
+				if (j > 0) {
+					this.cmd("AlignRight", codeID[i][j], codeID[i][j-1]);
+				}
+			}
+		}
+		return codeID;
+	}
+
+	addLabelToAlgorithmBar(labelName) {
+		const element = document.createTextNode(labelName);
+
+		const tableEntry = document.createElement("td");
+		tableEntry.appendChild(element);
+
+		const controlBar = document.getElementById("AlgorithmSpecificControls");
+
+		//Append the element in page (in span).
+		controlBar.appendChild(tableEntry);
+		return element;
+	}
+
+	// TODO:  Make this stackable like radio buttons
+//        (keep backwards compatible, thought)
+	addCheckboxToAlgorithmBar(boxLabel) {
+		const element = document.createElement("input");
+
+		element.setAttribute("type", "checkbox");
+		element.setAttribute("value", boxLabel);
+
+		const label = document.createTextNode(boxLabel);
+
+		const tableEntry = document.createElement("td");
+		tableEntry.appendChild(element);
+		tableEntry.appendChild(label);
+
+		const controlBar = document.getElementById("AlgorithmSpecificControls");
+
+		//Append the element in page (in span).
+		controlBar.appendChild(tableEntry);
+		return element;
+	}
+
+	addRadioButtonGroupToAlgorithmBar(buttonNames, groupName) {
+		const buttonList = [];
+		const newTable = document.createElement("table");
+
+		for (let i = 0; i < buttonNames.length; i++) {
+			const midLevel = document.createElement("tr");
+			const bottomLevel = document.createElement("td");
+			const button = document.createElement("input");
+
+			button.setAttribute("type", "radio");
+			button.setAttribute("name", groupName);
+			button.setAttribute("value", buttonNames[i]);
+
+			bottomLevel.appendChild(button);
+			midLevel.appendChild(bottomLevel);
+
+			const txtNode = document.createTextNode(" " + buttonNames[i]);
+
+			bottomLevel.appendChild(txtNode);
+			newTable.appendChild(midLevel);
+			buttonList.push(button);
+		}
+
+		const topLevelTableEntry = document.createElement("td");
+		topLevelTableEntry.appendChild(newTable);
+
+		const controlBar = document.getElementById("AlgorithmSpecificControls");
+		controlBar.appendChild(topLevelTableEntry);
+
+		return buttonList
+	}
+
+	addControlToAlgorithmBar(type, name) {
+		const element = document.createElement("input");
+
+		element.setAttribute("type", type);
+		element.setAttribute("value", name);
+		//element.setAttribute("name", name);
+
+		const tableEntry = document.createElement("td");
+		tableEntry.appendChild(element);
+
+		const controlBar = document.getElementById("AlgorithmSpecificControls");
+		//Append the element in page (in span).
+		controlBar.appendChild(tableEntry);
+
+		return element;
+	}
+
+	// Overload in subclass
+	sizeChanged(newWidth, newHeight) {
+
+	}
+
+	implementAction(callback, val) {
+		const next = [callback, val];
+		this.actionHistory.push(next);
+		this.animationManager.StartNewAnimation(callback(val));
+	}
+
+	isAllDigits(str) {
+		for (let i = str.length - 1; i >= 0; i--) {
+			if (str.charAt(i) < "0" || str.charAt(i) > "9")
+				return false;
+		}
+		return true;
+	}
+
+	normalizeNumber(input, maxLen) {
+		if (!this.isAllDigits(input) || input === "") {
+			return input;
+		}
+
+		return ("OOO0000" +input).substr(-maxLen, maxLen);
+	}
+
+	disableUI(event) {
+		// to be overridden in base class
+	}
+
+	enableUI(event) {
+		// to be overridden in base class
+	}
+
+	controlKey(key) {
+		switch(key) {
+			case "Backspace":
+			case "Tab":
+			case "ArrowLeft":
+			case "ArrowUp":
+			case "ArrowRight":
+			case "ArrowDown":
+			case "Delete":
+				return true;
+			default:
+				return false;
+		}
+	}
+
+	handleKeyboardInput(callback) {
+		switch(event.key) {
+			// Submit on return
+			case "Enter":
+				if (callback !== null) callback();
+				return;
+		}
+	}
+
+	returnSubmitFloat(field, callback, maxsize) {
+		if (maxsize !== undefined) {
+			field.size = maxsize;
+		}
+
+		return this.handleKeyboardInput(null, callback)
+	}
+
+	returnSubmit(field, callback, maxsize, intOnly) {
+		if (maxsize !== undefined) {
+			field.size = maxsize;
+		}
+
+		return this.handleKeyboardInput.apply(this, callback)
+	}
+
+	addReturnSubmit(field, action) {
+		field.onkeydown = this.returnSubmit(field, action, 4, false);
+	}
+
+	reset()	{
+		// to be overridden in base class
+		// (Throw exception here?)
+	}
+
+	undo() {
+		// Remove the last action (the one that we are going to undo)
+		this.actionHistory.pop();
+		// Clear out our data structure.  Be sure to implement reset in
+		//   every AlgorithmAnimation subclass!
+		this.reset();
+		//  Redo all actions from the beginning, throwing out the animation
+		//  commands (the animation manager will update the animation on its own).
+		//  Note that if you do something non-deterministic, you might cause problems!
+		//  Be sure if you do anything non-deterministic (that is, calls to a random
+		//  number generator) you clear out the undo stack here and in the animation
+		//  manager.
+		//
+		//  If this seems horribly inefficient -- it is! However, it seems to work well
+		//  in practice, and you get undo for free for all algorithms, which is a non-trivial
+		//  gain.
+		const len = this.actionHistory.length;
+		this.recordAnimation = false;
+
+		this.actionHistory.forEach((action) => {
+			this.actionHistory[0](this.actionHistory[1]);
+		})
+
+		this.recordAnimation = true;
+	}
+
+	clearHistory() {
+		this.actionHistory = [];
+	}
+
+	// Helper method to add text input with nice border.
+	//  AS3 probably has a built-in way to do this.   Replace when found.
+
+
+	// Helper method to create a command string from a bunch of arguments
+	cmd() {
+		if (!this.recordAnimation)
+			return
+
+		let command = arguments[0];
+		for(let i = 1; i < arguments.length; i++) {
+			command = command + "<;>" + String(arguments[i]);
+		}
+		this.commands.push(command);
+	}
+}
+
 function addLabelToAlgorithmBar(labelName)
 {
     var element = document.createTextNode(labelName);
@@ -122,7 +383,6 @@ function Algorithm(am)
 {
 	
 }
-
 
 
 Algorithm.prototype.setCodeAlpha = function(code, newAlpha)
@@ -245,12 +505,11 @@ function controlKey(key)
 	}
 }
 
-handleKeyboardInput = function(event)
-{
+function handleKeyboardInput(event, callback) {
 	switch(event.key) {
 		// Submit on return
 		case "Enter":
-			if (funct !== null) funct();
+			if (callback !== null) callback();
 			return;
 	}
 }
@@ -261,7 +520,7 @@ Algorithm.prototype.returnSubmitFloat = function(field, funct, maxsize)
 	{
 		field.size = maxsize;
 	}
-	return handleKeyboardInput
+	return handleKeyboardInput(e)
 }
 
 
