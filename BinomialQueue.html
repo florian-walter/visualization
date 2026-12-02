@@ -1,19 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <title>
         Binomial Queue Visualization
     </title>
 
     <!-- CSS sheet for how the page is laid out -->
-
     <link href="visualizationPageStyle.css" rel="stylesheet">
-
 
     <!-- jQuery stuff.  Only used for the animation speed slider. -->
     <link href="ThirdParty/jquery-ui-1.8.11.custom.css" rel="stylesheet">
-
     <script src="ThirdParty/jquery-1.5.2.min.js"></script>
     <script src="ThirdParty/jquery-ui-1.8.11.custom.min.js"></script>
 
@@ -31,43 +27,34 @@
     <script src="AnimationLibrary/AnimationMain.js" type="text/javascript"></script>
     <script src="AlgorithmLibrary/Algorithm.js" type="text/javascript"></script>
     <script src="AlgorithmLibrary/BinomialQueue.js" type="text/javascript"></script>
-
-
 </head>
 
 <body class="VisualizationMainPage" onload="init();">
-
-<div id="container">
-
-    <div id="header">
-        <h1>Binomial Queue</h1>
-    </div>
-
-    <div id="mainContent">
-
-        <div id="algoControlSection">
-            <!-- Table for buttons to control specific animation (insert/find/etc) -->
-            <!-- (filled in by JavaScript code specific to the animation) -->
-            <table id="AlgorithmSpecificControls"></table>
+    <div id="container">
+        <div id="header">
+            <h1>Binomial Queue</h1>
         </div>
 
-        <!-- Drawing canvas where all animation is done.  Note:  can be resized in code -->
+        <div id="mainContent">
+            <div id="algoControlSection">
+                <!-- Table for buttons to control specific animation (insert/find/etc) -->
+                <!-- (filled in by JavaScript code specific to the animation) -->
+                <table id="AlgorithmSpecificControls"></table>
+            </div>
 
-        <canvas height="500" id="canvas" width="1000"></canvas>
+            <!-- Drawing canvas where all animation is done.  Note:  can be resized in code -->
+            <canvas height="500" id="canvas" width="1000"></canvas>
 
-        <div id="generalAnimationControlSection">
-            <!-- Table for buttons to control general animation (play/pause/undo/etc) -->
-            <!-- (filled in by JavaScript code, specifically AnimationMain.js)  -->
-
-            <table id="GeneralAnimationControls"></table>
+            <div id="generalAnimationControlSection">
+                <!-- Table for buttons to control general animation (play/pause/undo/etc) -->
+                <!-- (filled in by JavaScript code, specifically AnimationMain.js)  -->
+                <table id="GeneralAnimationControls"></table>
+            </div>
         </div>
 
-    </div> <!-- mainContent -->
-
-    <div id="footer">
-        <p><a href="Algorithms.html">Algorithm Visualizations</a></p>
+        <div id="footer">
+            <p><a href="Algorithms.html">Algorithm Visualizations</a></p>
+        </div>
     </div>
-
-</div><!-- container -->
 </body>
 </html>
