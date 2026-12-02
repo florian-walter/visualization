@@ -849,7 +849,7 @@ BPlusTree.prototype.doDelete = function(tree, val)
 					tree.numKeys);
 			}
 			
-			// Bit of a hack -- if we remove the smallest element in a leaf, then find the *next* smallest element
+			// A bit of a hack -- if we remove the smallest element in a leaf, then find the *next* smallest element
 			//  (somewhat tricky if the leaf is now empty!), go up our parent stack, and fix index keys
 			if (i == 0 && tree.parent != null)
 			{

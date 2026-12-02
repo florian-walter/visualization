@@ -150,7 +150,7 @@ TopoSortDFS.prototype.doTopoSort = function(ignored)
 			this.cmd("Delete", this.messageID[i], 1);
 		}
 	}
-	this.rebuildEdges(); // HMMM.. do I want this?
+	this.rebuildEdges(); // HMMM... do I want this?
 	this.messageID = new Array();
 	
 	var headerID = this.nextIndex++;
