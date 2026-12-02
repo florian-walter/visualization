@@ -176,7 +176,7 @@ ClosedHashBucket.prototype.getElemIndex  = function(elem)
 		}
 	}
 	// Can only get this far if we didn't find the element we are looking for,
-	//  *and* the bucekt was full -- look at overflow bucket.
+	//  *and* the bucket was full -- look at overflow bucket.
 	for (candidateIndex = BUCKET_SIZE * NUM_BUCKETS; candidateIndex < CLOSED_HASH_TABLE_SIZE; candidateIndex++)
 	{
 		this.cmd("SetHighlight", this.hashTableVisual[candidateIndex], 1);

@@ -39,7 +39,7 @@ function addLabelToAlgorithmBar(labelName)
 	return element;
 }
 
-// TODO:  Make this stackable like radio butons
+// TODO:  Make this stackable like radio buttons
 //        (keep backwards compatible, thought)
 function addCheckboxToAlgorithmBar(boxLabel)
 {	
@@ -342,13 +342,13 @@ Algorithm.prototype.addReturnSubmit = function(field, action)
 
 Algorithm.prototype.reset = function()
 {
-	// to be overriden in base class
+	// to be overridden in base class
 	// (Throw exception here?)
 }
 		
 Algorithm.prototype.undo = function(event)
 {
-	// Remvoe the last action (the one that we are going to undo)
+	// Remove the last action (the one that we are going to undo)
 	this.actionHistory.pop();
 	// Clear out our data structure.  Be sure to implement reset in
 	//   every AlgorithmAnimation subclass!

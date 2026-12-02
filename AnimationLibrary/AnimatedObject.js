@@ -306,7 +306,7 @@ AnimatedObject.prototype.getHeadPointerAttachPos = function(fromX, fromY)
 		
 /*public function createUndoDelete() : UndoBlock
 {
-			// Must be overriden!
+			// Must be overridden!
 			return null;
 }
 */		

@@ -33,7 +33,7 @@
 
 <h1>Known Bugs</h1>
 
-There are likely a <em>whole host</em> of bugs and issues with this software -- it should be considred "Beta" for the moment.  Here are
+There are likely a <em>whole host</em> of bugs and issues with this software -- it should be considered "Beta" for the moment.  Here are
 the ones we know about:
 
 <ul>
@@ -44,16 +44,16 @@ the ones we know about:
 </ul>
 <li> <del>None of the visualizations work for older versions of explorer </del>  </li>
 <ul>
-<li> Fixed on 8/23/2012.  Thanks to Stefan German for fiding this one.</li>
+<li> Fixed on 8/23/2012.  Thanks to Stefan German for finding this one.</li>
 </ul>
 
 
 
 <li> <del>Putting a semicolon in any of the input fields causes the application to die </del>  </li>
 <ul>
-<li> Fixed on 5/3/2011.  Semicolons can no longer be entered.  Thanks to Stefan German for fiding this one.</li>
+<li> Fixed on 5/3/2011.  Semicolons can no longer be entered.  Thanks to Stefan German for finding this one.</li>
 </ul>
-<li> <del>BST and AVL trees have broken undos in HTML5 version</del></li>
+<li> <del>BST and AVL trees have broken undoes in HTML5 version</del></li>
 <ul>
 <li> Fixed on 5/3/2011.</li>
 </ul>
@@ -69,15 +69,15 @@ the ones we know about:
 
 <li> All algorithms that compute an ordering (BST, AVL Trees, etc) don't sort floating point numbers correctly -- 9.2 &gt; 10.3 </li>
 <ul>
-<li> This one is a design decision -- since those algoritms can take <em>any</em> string, the decision was made to sort based on lexicographic order. 
-We tried to mitigate confusion somehwat by automatically converting positive integers into equivalent numbers with leading zeroes, so that positive 
+<li> This one is a design decision -- since those algorithms can take <em>any</em> string, the decision was made to sort based on lexicographic order.
+We tried to mitigate confusion somewhat by automatically converting positive integers into equivalent numbers with leading zeroes, so that positive
 integers would always be ordered as expected (though negative numbers are alas off).  It turns out that if you are trying to sort a group of any strings,
  using a mixed comparison strategy gets confusing
-fast -- how should 10.4 compare to 3.1.2?  What about 3A -- is that a string or a hexidecimal number?  
+fast -- how should 10.4 compare to 3.1.2?  What about 3A -- is that a string or a hexadecimal number?
 What about AF? Should BC come before or after AFF?  We made the executive decision to just do string comparisons.
 </ul>
 <li> <del> When running connected components, if you run the algorithm, then undo, then run it again, the application breaks.  We're working on a fix -- 
-the current workaroud is to create a new graph after undo before running the algorithm again.</del></li>
+the current workaround is to create a new graph after undo before running the algorithm again.</del></li>
 <ul>
 <li> Fixed on 5/10/2011.</li>
 </ul>
@@ -102,7 +102,7 @@ the current workaroud is to create a new graph after undo before running the alg
 
 <li> Various typos </li>
 <ul>
-<li> Please continue to send in any typos you see, and I will correct them as I get to them (at a somewhat lower priority than functionaility 
+<li> Please continue to send in any typos you see, and I will correct them as I get to them (at a somewhat lower priority than functionality
 bugs, of course).  Typo corrections will not appear on this page.
 </li>
 
@@ -110,7 +110,7 @@ bugs, of course).  Typo corrections will not appear on this page.
 </ul>
 
 
-<h1>Featue Requests</h1>
+<h1>Feature Requests</h1>
 
 Find a bug?  Have a feature or new algorithm to request?  Send an email to galles &lt;at&gt; usfca &lt;dot&gt; edu
 

@@ -502,7 +502,7 @@ SPLAYTREE.prototype.deleteElement = function(deletedValue)
 
 SPLAYTREE.prototype.treeDelete = function(tree, valueToDelete)
 {
-	this.cmd("SetText", 0, "Finding "+valueToDelete + " and splaying to rooot");
+	this.cmd("SetText", 0, "Finding "+valueToDelete + " and splaying to root");
 	this.cmd("Step");
 
 	var inTree = this.doFind(this.treeRoot, valueToDelete);

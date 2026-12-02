@@ -577,7 +577,7 @@ DPChange.prototype.change = function(value, xPos, ID)
 				this.cmd("Step");
 				this.cmd("SetForegroundColor", this.codeID[6][1], DPChange.CODE_STANDARD_COLOR);
 				var nextTry  = this.change(value - coins[i], xPos + DPChange.RECURSIVE_DELTA_X, recID);
-				// TODO:  SOMEHTING ELSE HERE
+				// TODO:  SOMETHING ELSE HERE
 				if (best == -1)
 				{
 					this.cmd("SetForegroundColor", this.codeID[7][1], DPChange.CODE_HIGHLIGHT_COLOR);
@@ -879,7 +879,7 @@ DPChange.prototype.changeMem = function(value, xPos, ID)
 				this.cmd("Step");
 				this.cmd("SetForegroundColor", this.codeID[6][1], DPChange.CODE_STANDARD_COLOR);
 				var nextTry  = this.changeMem(value - coins[i], xPos + DPChange.RECURSIVE_DELTA_X, recID);
-				// TODO:  SOMEHTING ELSE HERE
+				// TODO:  SOMETHING ELSE HERE
 				if (best == -1)
 				{
 					this.cmd("SetForegroundColor", this.codeID[7][1], DPChange.CODE_HIGHLIGHT_COLOR);

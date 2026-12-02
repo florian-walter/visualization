@@ -128,7 +128,7 @@ DijkstraPrim.prototype.setup = function()
 DijkstraPrim.prototype.findCheapestUnknown = function() 
 {
     var bestIndex = -1;
-    this.cmd("SetText", this.message1ID,"Finding Cheapest Uknown Vertex");
+    this.cmd("SetText", this.message1ID,"Finding Cheapest Unknown Vertex");
 
 	for (var i = 0; i < this.size; i++)
 	{

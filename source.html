@@ -34,7 +34,7 @@
 
 <h1>Source Code</h1>
 
-You can download the complete source for the HTML5/Javascript version of the visualizations (both compressed and uncompressed) here:
+You can download the complete source for the HTML5/JavaScript version of the visualizations (both compressed and uncompressed) here:
 
 <br>
 
@@ -53,10 +53,10 @@ A few notes / warnings:
 <ol>
 <li> <em>Do not</em> try to look at the code to understand the algorithms.  I have done one or two tricky 
 things to get the visualizations to work property that rather obscure the algorithms themselves.  Your
-favorte textbook, or even wikipedia, is a better bet for appropriate source code.</li>
+favorite textbook, or even wikipedia, is a better bet for appropriate source code.</li>
 <li> Like all software projects, this one is a bit of a living thing -- it started life as a Java project, 
-was rewritten in ActionScript3 (that is, flash), and then ported to Javascript.  It was also my opportunity to 
-learn flash and javascript, so by the time I figured out the best way to do things, half of the software was
+was rewritten in ActionScript3 (that is, flash), and then ported to JavaScript.  It was also my opportunity to
+learn flash and JavaScript, so by the time I figured out the best way to do things, half of the software was
 already written.  I've done some going back to clean stuff up, but there is still a quite a lot of ugliness.
 <em>Next time</em> all my code will be pretty :).</li> 
 </ol>
@@ -64,14 +64,14 @@ already written.  I've done some going back to clean stuff up, but there is stil
 
 <h1>Visualization Creation Tutorial</h1>
 
-To creeate a new visualization, you need to create a javascript file and an HTML file. The HTML file should
- just be copied from a template, changing only one or two items (like the name of the javascript file).  
+To create a new visualization, you need to create a JavaScript file and an HTML file. The HTML file should
+ just be copied from a template, changing only one or two items (like the name of the JavaScript file).  
  Examples of the HTML template and how to change it are at the end of this tutorial.
 
- In the javascript file, you will create a function (an object, really, but functions are objects in javascript) that:
+ In the JavaScript file, you will create a function (an object, really, but functions are objects in JavaScript) that:
 
 <ol>
-<li> Creates any appropriate controls to control you visualization (inserting elements, deletig elements, etc)</li>
+<li> Creates any appropriate controls to control you visualization (inserting elements, deleting elements, etc)</li>
 <li> Creates callbacks for these controls that implement the visualizations.  The visualizations are implemented
 by sending an array of strings to the animation manager -- the animation manager will then implement the animation, and 
 handle all of the animation controls for you </li>
@@ -82,7 +82,7 @@ handle all of the animation controls for you </li>
 
 <h2> Using Algorithm function </h2>
 
-Creating the javascript function is stil farily complicated, even when using the rest of the library.
+Creating the JavaScript function is stil farily complicated, even when using the rest of the library.
 
 Many of the ugly details can be automated if your function "subclasses" the Algorithm function (located
 in <a href = "AlgorithmLibrary/Algorithm.js">AlgorithmLibrary/Algorithm.js</a> 
@@ -127,7 +127,7 @@ Copyright:  Code is released under in a FreeBSD license.
 </pre>
 </div>
 
-Next, the algorithm definition.  We are doing a sort of "faked" inheritance within javascript.
+Next, the algorithm definition.  We are doing a sort of "faked" inheritance within JavaScript.
 We define our function, set the prototype of our function to the prototype of our superclass,
 reset the constructor to be our own constructor, and then cache the superclass prototype,
 for simulating a java-style "super" call.  Notice that to make inheritance work well on 
@@ -149,11 +149,11 @@ MyAlgorithm.superclass = Algorithm.prototype;
 </div>
 
 Next, we have our constructor.  In general, we will need to do the following
-in our counstructor:
+in our constructor:
 
 <ul>
-<li> Call the superclass counstructor.  Note the syntax, it's a little odd,
-but we are forcing javascript into an tradtional object-oriented paradigm, so it will
+<li> Call the superclass constructor.  Note the syntax, it's a little odd,
+but we are forcing JavaScript into an tradtional object-oriented paradigm, so it will
 complain a little at us. </li>
 <li> Add necessary controls<li>
 <li> Initialize our "Memory Manager".  For the most part, we will use a very 
@@ -382,7 +382,7 @@ function init()
 
 <h2> Animation Commands </h2>
 
-The commands that we give to the animatino manager are a list (array) of strings.  Each string starts with
+The commands that we give to the animation manager are a list (array) of strings.  Each string starts with
 the name of the command (case-insensitive) followed by a list of arguments, separated by the token &lt;;&gt;.
 The first argument of (almost) every command is the ID of the object you want to create or access.  So, the string
 to Move element 37 to position (100, 120) would be:
@@ -405,16 +405,16 @@ deleted).  Like all commands, the creation commands have some required and some 
 <li> CreateCircle: objectID, label, [initial_x, initial_y] </li>
 <ul>
 <li> objectID:  Non-negative integer that represents the ID of this object.  Must be different from any
-ID currently active.  Should be as small as posslbe for better performance.</li>
+ID currently active.  Should be as small as possible for better performance.</li>
 <li> label: the label that appears in the middle of the circle.  It may contain end of line (\n) characters,
 which allows you to place a multi-line label in the circle.  Labels are centered in circles. </li>
 <li> initial_x: (optional, defaults to 0) the initial x position of the circle</li>
 <li> initial_y: (optional, defaults to 0) the initial u position of the circle</li>
 </ul>
-<li> CreateRectange: objectID, label, width, height, [initial_x, initial_y, xJustify, yJustufy, backgroundColor, foregroundColor]</li>
+<li> CreateRectangle: objectID, label, width, height, [initial_x, initial_y, xJustify, yJustify, backgroundColor, foregroundColor]</li>
 <ul>
 <li> objectID:  Non-negative integer that represents the ID of this object.  Must be different from any
-ID currently active.  Should be as small as posslbe for better performance.</li>
+ID currently active.  Should be as small as possible for better performance.</li>
 
 <li> label: the label that appears in the middle of the rectangle.  It may contain end of line (\n) characters,
 which allows you to place a multi-line label in the rectangle.  Labels are centered in rectangles. </li>
@@ -426,7 +426,7 @@ which allows you to place a multi-line label in the rectangle.  Labels are cente
 does x stand for the left, center, or right of the rectangle </li>
 <li> yJustify: (optional, defaults to "center").  One of "center", "top", "bottom" -- If the rectangle is at location (x,y0 does
  y stand for the top, center, or bottom of the rectangle </li>
- <li> foregroundColor:  The initial color of the foregorund of the rectangle, using string representations of HTML colors ("#FF0000" for red, "#00FF00" for green,
+ <li> foregroundColor:  The initial color of the foreground of the rectangle, using string representations of HTML colors ("#FF0000" for red, "#00FF00" for green,
  and so on).  Defaults to black
  <li> backgroundColor:  The initial color of the background of the rectangle, using HTML colors (#FF0000 for red, #00FF00 for green,
  and so on).  Defaults to white.
@@ -437,7 +437,7 @@ A highlight circle is much like a standard circle, except that it has no label, 
 it does not obscure other objects like a circle does.
 <ul>
 <li> objectID:  Non-negative integer that represents the ID of this object.  Must be different from any
-ID currently active.  Should be as small as posslbe for better performance.</li>
+ID currently active.  Should be as small as possible for better performance.</li>
  <li> color:  The initial color of the circle, using HTML colors ("#FF0000" for red, "#00FF00" for green,
  and so on)
 
@@ -449,7 +449,7 @@ ID currently active.  Should be as small as posslbe for better performance.</li>
 <li> CreateLabel: objectID, label, [initial_x, initial_x, centered] </li>
 <ul>
 <li> objectID:  Non-negative integer that represents the ID of this object.  Must be different from any
-ID currently active.  Should be as small as posslbe for better performance.</li>
+ID currently active.  Should be as small as possible for better performance.</li>
 <li> label: the text of the label.  It may contain end of line (\n) characters,
 which allows you to place a multi-line labels. </li>
 <li> initial_x: (optional, defaults to 0) the initial x position of the label</li>
@@ -461,27 +461,27 @@ which allows you to place a multi-line labels. </li>
 <li> CreateLinkedList: objectID, label, width, height, [initial_x, initial_y, linkPercent, verticalOrientation, linkPosEnd, numLabels]
 <ul>
 <li> objectID:  Non-negative integer that represents the ID of this object.  Must be different from any
-ID currently active.  Should be as small as posslbe for better performance.</li>
+ID currently active.  Should be as small as possible for better performance.</li>
 <li> label:  The label inside this linked list element (or the first label, if there are more than one)
 <li> width:  The width of the linked list element, in pixels </li>
 <li> height: The height of the linked list element, in pixels </li>
 <li> initial_x: (optional, defaults to 0) the initial x position of the linked list element</li>
 <li> initial_y: (optional, defaults to 0) the initial y position of the linked list element</li>
 <li> linkPercent: (optional, defaults to 0.25) The percentage of the linked list element that the outgoing pointer takes up. </li>
-<li> verticalOrientation: (optional, defaults to true).  Should the linked list element be vertial (true) or horizontal (false) </li>
-<li> linkPosEnd: (optional, defaults to false).  Should the poiner appear at the bottom or left of the linked list element (true), or the 
+<li> verticalOrientation: (optional, defaults to true).  Should the linked list element be vertical (true) or horizontal (false) </li>
+<li> linkPosEnd: (optional, defaults to false).  Should the pointer appear at the bottom or left of the linked list element (true), or the
 top or right of the linked list element (false) </li>
 <li> numLabels:  (optional, defaults to 1).  The number of labels that the linked lists element can hold.  See the adjacency 
-list implementat of a  graph visualization  for an example of a linked list element with more than 1 label.
+list implementation of a  graph visualization  for an example of a linked list element with more than 1 label.
 </ul>
 
-<li> CreateBTreeNode: objectID, widthPerLabel, height, numLabels, inital_x, initial_y, backgroundColor, foregroundColor</li>
+<li> CreateBTreeNode: objectID, widthPerLabel, height, numLabels, initial_x, initial_y, backgroundColor, foregroundColor</li>
 Somewhat special-purpose animated object created for B-Trees.   Single rectangle containing any number of labels, with no dividing
 lines between the labels.  Edges can be attached between each label, and to the left of the leftmost label, and to the right of the rightmost
 label.  See the BTree and B+ Tree visualizations for examples.
 <ul>
 <li> objectID:  Non-negative integer that represents the ID of this object.  Must be different from any
-ID currently active.  Should be as small as posslbe for better performance.</li>
+ID currently active.  Should be as small as possible for better performance.</li>
 <li> widthPerLabel:  The width of the B-Tree node is the number of labels * the width per label.  Value is in pixels.</li>
 <li> height:  Height of the B-Tree node in pixels</li>
 <li> numLabels:  The number of labels in the BTree node. </li>
@@ -489,7 +489,7 @@ ID currently active.  Should be as small as posslbe for better performance.</li>
 <li> initial_y:  The initial y position of the B-Tree node </li>
  <li> backgroundColor:  The initial color of the background of the rectangle, using HTML colors (#FF0000 for red, #00FF00 for green,
  and so on) </li>
- <li> backgroundColor:  The initial color of the forground of the rectangle, using HTML colors (#FF0000 for red, #00FF00 for green,
+ <li> backgroundColor:  The initial color of the foreground of the rectangle, using HTML colors (#FF0000 for red, #00FF00 for green,
  and so on) </li>
 </ul>
 
@@ -497,7 +497,7 @@ ID currently active.  Should be as small as posslbe for better performance.</li>
 <ul>
 <li> objectID:  The ID of the object to delete.  All edges incident on this object will be removed. (If the delete is undone, then 
 all such edges will be restored).  Once an Animated Element has been deleted, its ID is free to be used again. 
-Note that overly complicated ID management (which is really memory management, since IDs are just indicies into a
+Note that overly complicated ID management (which is really memory management, since IDs are just indices into a
 "memory array" of active animated objects) is not necessarily recommended, since it can lead to some subtle bugs.
 </ul>
 </ul>
@@ -694,14 +694,14 @@ objectID of the "to" object.  Any object can be connected to any other object.
 <li> fromID:  The ID of the object at the tail of the new edge </li>
 <li> toID:  The ID of the object at the head of the new edge </li>
 <li> linkColor: (optional, defaults to "#000000") The color of the edge </li>
-<li> linkColor: (optional, defaults to false) true for a diected edge, false for an undirected edge </li>
+<li> linkColor: (optional, defaults to false) true for a directed edge, false for an undirected edge </li>
 <li> curve:  (optional, defaults to 0.0) The "curviness" of the edge.  0.0 is perfectly straight, positive values
 arc to the right, negative values arc to the left. </li>
 <li> directed (optional, defaults to true).  True if the edge is directed, false if the edge is undirected </li>
 <li> label (optional, defaults to "").  The label that appears along the edge (useful for things like edge
 costs in graphs) </li>
 <li> anchorPosition (optional, defaults to 0) If the edge could have more than one attachment
-postion at the "from" node, (currently only used for B-Tree nodes, but could well be expanded to things like
+position at the "from" node, (currently only used for B-Tree nodes, but could well be expanded to things like
 doubly-linked lists) the index of the attachment position to use. Ignored for animated objects that
 do not have multiple attachment positions </li>
 </ul>
@@ -728,7 +728,7 @@ Edges that are highlighted will pulse red.
 <ul>
 <li> fromID: The ID of the "From" direction of the edge </li>
 <li> toID:  The ID of the "To" direction of the edge </li>
-<li> higlightVal:  0 or false, turn of higlighting.  1 or true, turn on highlighting.</li>
+<li> highlightVal:  0 or false, turn of highlighting.  1 or true, turn on highlighting.</li>
 </ul>
 
 </ul>
@@ -803,7 +803,7 @@ All code released under a FreeBSD license
 </pre>
 
 
-Next up is the Initial setup.  The first several lines of any visualization javascript will look like this, with
+Next up is the Initial setup.  The first several lines of any visualization JavaScript will look like this, with
 SimpleStack replaced by whatever function you are writing
 
 <div class = "code">
@@ -877,7 +877,7 @@ this.popButton.onclick = this.popCallback
 </pre>
 
 to add our callbacks.  Why not?  This would pass in the proper function, but <em>not</em> the 
-proper <em>contex</em> -- essentially, it would be passing a pointer to the code of the function,
+proper <em>context</em> -- essentially, it would be passing a pointer to the code of the function,
 without saving the "this" pointer.  So we need to bind the "this" pointer to our function before
 we store it.  
 
@@ -1071,20 +1071,20 @@ function init()
 </div>
 </pre>
 
-And we're done.  We just need to create the appriate HTML file to enbed this in, and
+And we're done.  We just need to create the appropriate HTML file to embed this in, and
 we're good to go.
 
 
 <h2>HTML Template  </h2>
-This visualization system is a combination of HTML and javascript -- you need a webpage to
-embed the javascript, and that webpage needs the following items:
+This visualization system is a combination of HTML and JavaScript -- you need a webpage to
+embed the JavaScript, and that webpage needs the following items:
 
 <ul>
 <li> A bunch of &lt;script&gt; tags in the header to load oll of the necessary scripts.  These files need to be
-included in the correct order, based on dependancies. (It would be nice if
-javascript had a standard #include-like mechanism to avoid manually inserting all of these files
+included in the correct order, based on dependencies. (It would be nice if
+JavaScript had a standard #include-like mechanism to avoid manually inserting all of these files
 in the HTM.  While there are some ways around
-it -- dynamically inserting the  &lt;script&gt; tags using javascript calls --
+it -- dynamically inserting the  &lt;script&gt; tags using JavaScript calls --
 not all browsers seem to work with these somewhat hacky methods.  A brute-force inclusion
 of all the files, in the proper order, works everywhere)</li>
 
@@ -1094,7 +1094,7 @@ of all the files, in the proper order, works everywhere)</li>
 <li> An onload = "init();" command in the body tag to kick everything off </li>
 </ul>
 
-The eaiest solition is just to use the following template, changing the values
+The easiest solution is just to use the following template, changing the values
 that are specific to your application
 
 <ul>
@@ -1119,13 +1119,13 @@ The template file is reproduced below, with the changes you need to make highlig
         &lt;link rel="stylesheet" href="visualizationPageStyle.css"&gt;
             
             
-        &lt;!-- jqueury stuff.  Only used for the animation speed slider. --&gt;
+        &lt;!-- jQuery stuff.  Only used for the animation speed slider. --&gt;
         &lt;link rel="stylesheet" href="ThirdParty/jquery-ui-1.8.11.custom.css"&gt;
                 
         &lt;script src="ThirdParty/jquery-1.5.2.min.js"&gt;&lt;/script&gt;
         &lt;script src="ThirdParty/jquery-ui-1.8.11.custom.min.js"&gt;&lt;/script&gt;
                 
-        &lt;!-- Javascript for the actual visualization code --&gt;
+        &lt;!-- JavaScript for the actual visualization code --&gt;
         &lt;script type = "text/javascript" src = "AnimationLibrary/CustomEvents.js"&gt; &lt;/script&gt;
         &lt;script type = "text/javascript" src = "AnimationLibrary/UndoFunctions.js"&gt; &lt;/script&gt;
         &lt;script type = "text/javascript" src = "AnimationLibrary/AnimatedObject.js"&gt; &lt;/script&gt;
@@ -1138,7 +1138,7 @@ The template file is reproduced below, with the changes you need to make highlig
         &lt;script type = "text/javascript" src = "AnimationLibrary/ObjectManager.js"&gt; &lt;/script&gt;
         &lt;script type = "text/javascript" src = "AnimationLibrary/AnimationMain.js"&gt; &lt;/script&gt;
         &lt;script type = "text/javascript" src = "AlgorithmLibrary/Algorithm.js"&gt; &lt;/script&gt;
-        &lt;script type = "text/javascript" src = "<font color = "red">Place path to your javascript file here</font>"&gt; &lt;/script&gt; 
+        &lt;script type = "text/javascript" src = "<font color = "red">Place path to your JavaScript file here</font>"&gt; &lt;/script&gt; 
                 
             
      &lt;/head&gt; 
@@ -1155,7 +1155,7 @@ The template file is reproduced below, with the changes you need to make highlig
                 
                 &lt;div id = "algoControlSection"&gt;
                     &lt;!-- Table for buttons to control specific animation (insert/find/etc) --&gt;
-                    &lt;!-- (filled in by javascript code specific to the animtion) --&gt;
+                    &lt;!-- (filled in by JavaScript code specific to the animation) --&gt;
                     &lt;table id="AlgorithmSpecificControls"&gt; &lt;/table&gt; 
                 &lt;/div&gt;
                 
@@ -1165,7 +1165,7 @@ The template file is reproduced below, with the changes you need to make highlig
                 
                 &lt;div id = "generalAnimationControlSection"&gt;
                     &lt;!-- Table for buttons to control general animation (play/pause/undo/etc) -&gt;
-                    &lt;!-- (filled in by javascript code, specifically AnimationMain.js)  --&gt;
+                    &lt;!-- (filled in by JavaScript code, specifically AnimationMain.js)  --&gt;
 
                     &lt;table id="GeneralAnimationControls"&gt;  &lt;/table&gt;     
                 &lt;/div&gt;
@@ -1202,8 +1202,8 @@ this may be modified in a future release.
 
 <h3> Debugging </h3>
 
-Developing in javascript?  <a href = "http://getfirebug.com/">Firebug</a> is a very fine (and very free!) javascript debugger.
-<em>However,</em> there can be a problem with breakpoints.  The animations in this system rely heavily on the javascript
+Developing in JavaScript?  <a href = "http://getfirebug.com/">Firebug</a> is a very fine (and very free!) JavaScript debugger.
+<em>However,</em> there can be a problem with breakpoints.  The animations in this system rely heavily on the JavaScript
 setTimeout command.  If a timeout is set, and then firebug hits a breakpoint, the timeout will be lost.  Thus, hitting
 a breakpoint in the wrong piece of code (pretty much anything in AnimationMain.js), will cause the animation to 
 stop.  I've managed the use of setTimeout calls so that hitting a breakpoint in code that uses the animation libraries

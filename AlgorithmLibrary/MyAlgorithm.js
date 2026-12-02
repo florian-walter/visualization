@@ -62,7 +62,7 @@ MyAlgorithm.prototype.addControls =  function()
 	//	   this.mybytton = addControlToAlgorithmBar("Button", "MyButtonText");
 	//     this.mybytton.onclick = this.myCallback.bind(this);
 	//     this.controls.push(this.mybutton);
-	//   where myCallback is a method on this function that implemnts the callback
+	//   where myCallback is a method on this function that implements the callback
 	//
 	// To add a text field myField:
 	//    this.myField = addControlToAlgorithmBar("Text", "");
@@ -111,7 +111,7 @@ MyAlgorithm.prototype.reset = function()
 //////////////////////////////////////////////
 //
 //   All of your callbacks should *not* do any work directly, but instead should go through the
-//   implement action command.  That way, undos are handled by ths system "behind the scenes"
+//   implement action command.  That way, undoes are handled by ths system "behind the scenes"
 //
 //   A typical example:
 //
@@ -133,7 +133,7 @@ MyAlgorithm.prototype.reset = function()
 //	}
 //}
 //  Note that implementAction takes as parameters a function and an argument, and then calls that
-//  function using that argument (while also storing the function/argument pair for future undos)
+//  function using that argument (while also storing the function/argument pair for future undoes)
 
 //////////////////////////////////////////////
 // Doing actual work

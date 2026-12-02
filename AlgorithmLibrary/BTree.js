@@ -156,7 +156,7 @@ BTree.prototype.addControls =  function()
 	}
 	
 	
-	this.premptiveSplitBox = addCheckboxToAlgorithmBar("Preemtive Split / Merge (Even max degree only)");
+	this.premptiveSplitBox = addCheckboxToAlgorithmBar("Preemptive Split / Merge (Even max degree only)");
 	this.premptiveSplitBox.onclick = this.premtiveSplitCallback.bind(this);
 	
 	
@@ -191,7 +191,7 @@ BTree.prototype.enableUI = function(event)
 		this.controls[i].disabled = false;
 	}
 	
-	// TODO  Only enable even maxdegree if preemptive merge is on
+	// TODO  Only enable even max degree if preemptive merge is on
 	
 	if (this.preemptiveSplit)
 	{
@@ -675,7 +675,7 @@ BTree.prototype.insertRepair = function(tree)
 
 BTree.prototype.split = function(tree)
 {
-	this.cmd("SetText", this.messageID, "Node now contains too many keys.  Splittig ...");
+	this.cmd("SetText", this.messageID, "Node now contains too many keys.  Splitting ...");
 	this.cmd("SetHighlight", tree.graphicID, 1);
 	this.cmd("Step");
 	this.cmd("SetHighlight", tree.graphicID, 0);
@@ -967,7 +967,7 @@ BTree.prototype.doDeleteNotEmpty = function(tree, val)
 					if (tree.children[i+1].numKeys == this.min_keys)
 					{
 						this.cmd("SetText", this.messageID, 
-								 "Neither subtree has extra nodes.  Mergeing around the key to delete, \nand recursively deleting ...");
+								 "Neither subtree has extra nodes.  Merging around the key to delete, \nand recursively deleting ...");
 						this.cmd("Step");
 						this.cmd("SetTextColor", tree.graphicID, FOREGROUND_COLOR, i);
 						nextNode = this.mergeRight(tree.children[i]);
@@ -1317,7 +1317,7 @@ BTree.prototype.stealFromRight = function(tree, parentIndex)
 			0, // Directed
 			"", // Label
 			tree.numKeys);	
-		// TODO::CHECKME!
+		// TODO: CHECK_ME!
 		
 		for (var i = 1; i < rightSib.numKeys + 1; i++)
 		{

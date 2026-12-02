@@ -250,7 +250,7 @@ DPFib.prototype.helpMessage = function(value)
 	var messageID = this.nextIndex++;
 	this.oldIDs.push(messageID);
 	this.cmd("CreateLabel", messageID,
-			 "Enter a value betweeen 0 and " + String(DPFib.MAX_VALUE) + " in the text field.\n" +
+			 "Enter a value between 0 and " + String(DPFib.MAX_VALUE) + " in the text field.\n" +
 			 "Then press the Fibonacci Recursive, Fibonacci Table, or Fibonacci Memoized button",
 			 DPFib.RECURSIVE_START_X, DPFib.RECURSIVE_START_Y, 0);
 	return this.commands;

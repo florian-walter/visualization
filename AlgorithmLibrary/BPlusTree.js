@@ -594,7 +594,7 @@ BPlusTree.prototype.insertRepair = function(tree)
 
 BPlusTree.prototype.split = function(tree)
 {
-	this.cmd("SetText", this.messageID, "Node now contains too many keys.  Splittig ...");
+	this.cmd("SetText", this.messageID, "Node now contains too many keys.  Splitting ...");
 	this.cmd("SetHighlight", tree.graphicID, 1);
 	this.cmd("Step");
 	this.cmd("SetHighlight", tree.graphicID, 0);
@@ -1085,7 +1085,7 @@ BPlusTree.prototype.stealFromRight = function(tree, parentIndex)
 			0, // Directed
 			"", // Label
 			tree.numKeys);	
-		// TODO::CHECKME!
+		// TODO: CHECK_ME!
 		
 		for (var i = 1; i < rightSib.numKeys + 1; i++)
 		{

@@ -217,7 +217,7 @@ StackArray.prototype.push = function(elemToPush)
 	this.cmd("Move", labPushValID, xpos, ypos);
 	this.cmd("Step");
 	
-	this.cmd("Settext", this.arrayID[this.top], elemToPush);
+	this.cmd("SetText", this.arrayID[this.top], elemToPush);
 	this.cmd("Delete", labPushValID);
 	
 	this.cmd("Delete", this.highlight1ID);
@@ -263,7 +263,7 @@ StackArray.prototype.pop = function(ignored)
 	this.cmd("Step");
 	
 	this.cmd("CreateLabel", labPopValID,this.arrayData[this.top], xpos, ypos);
-	this.cmd("Settext", this.arrayID[this.top], "");
+	this.cmd("SetText", this.arrayID[this.top], "");
 	this.cmd("Move", labPopValID,  PUSH_ELEMENT_X, PUSH_ELEMENT_Y);
 	this.cmd("Step");
 	this.cmd("Delete", labPopValID)

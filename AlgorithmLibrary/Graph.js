@@ -546,7 +546,7 @@ Graph.prototype.setup = function()
 	}
 	
 	
-	// Craate Adj List
+	// Create Adj List
 
 	
 	this.buildAdjList();

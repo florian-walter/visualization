@@ -154,7 +154,7 @@ TopoSortIndegree.prototype.doTopoSort = function(ignored)
 		this.cmd("Delete", this.orderID[vertex]);
 	}
 	
-	this.cmd("SetText", this.message1ID, "Calculate this.indegree of all verticies by going through every edge of the graph");
+	this.cmd("SetText", this.message1ID, "Calculate this.indegree of all vertices by going through every edge of the graph");
 	this.cmd("SetText", this.topoLabelID, "");
 	this.cmd("SetText", this.stackLabelID, "");
 	for (vertex = 0; vertex < this.size; vertex++)
@@ -226,7 +226,7 @@ TopoSortIndegree.prototype.doTopoSort = function(ignored)
 		this.cmd("Step");
 		this.cmd("Move", this.orderID[nextInOrder], TopoSortIndegree.TOPO_ARRAY_START_X, TopoSortIndegree.TOPO_ARRAY_START_Y + nextInOrder * TopoSortIndegree.TOPO_HEIGHT);
 		this.cmd("Step");
-		this.cmd("SetText", this.message1ID, "Find all neigbors of vertex " + String(nextElem) + ", decrease their this.indegree.  If this.indegree becomes 0, add to stack");
+		this.cmd("SetText", this.message1ID, "Find all neighbors of vertex " + String(nextElem) + ", decrease their this.indegree.  If this.indegree becomes 0, add to stack");
 		this.cmd("SetHighlight", this.circleID[nextElem], 1);
 		this.cmd("Step")
 		

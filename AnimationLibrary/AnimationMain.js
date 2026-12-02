@@ -52,7 +52,7 @@ function swapControlDiv()
 }
 
 
-// Utility funciton to read a cookie
+// Utility function to read a cookie
 function getCookie(cookieName)
 {
 	var i, x, y;
@@ -69,7 +69,7 @@ function getCookie(cookieName)
 	}
 }
 
-// Utility funciton to write a cookie
+// Utility function to write a cookie
 function setCookie(cookieName,value,expireDays)
 {
 	var exdate=new Date();
@@ -998,8 +998,8 @@ function AnimationManager(objectManager)
 		this.currFrame = 0;
 
 		// Hack:  If there are not any animations, and we are currently paused,
-		// then set the current frame to the end of the anumation, so that we will
-		// advance immediagely upon the next step button.  If we are not paused, then
+		// then set the current frame to the end of the animation, so that we will
+		// advance immediately upon the next step button.  If we are not paused, then
 		// animate as normal.
 
 		if (!anyAnimations && this.animationPaused || (!anyAnimations && this.currentAnimation == this.AnimationSteps.length) )
@@ -1257,7 +1257,7 @@ function AnimationManager(objectManager)
 			
 			// Hack:  If there are not any animations, and we are currently paused,
 			// then set the current frame to the end of the animation, so that we will
-			// advance immediagely upon the next step button.  If we are not paused, then
+			// advance immediately upon the next step button.  If we are not paused, then
 			// animate as normal.
 			if (!anyAnimations && this.animationPaused  )
 			{

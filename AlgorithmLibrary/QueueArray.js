@@ -231,7 +231,7 @@ QueueArray.prototype.enqueue = function(elemToEnqueue)
 	this.cmd("Move", labEnqueueValID, xpos, ypos);
 	this.cmd("Step");
 	
-	this.cmd("Settext", this.arrayID[this.tail], elemToEnqueue);
+	this.cmd("SetText", this.arrayID[this.tail], elemToEnqueue);
 	this.cmd("Delete", labEnqueueValID);
 	
 	this.cmd("Delete", this.highlight1ID);
@@ -273,7 +273,7 @@ QueueArray.prototype.dequeue = function(ignored)
 	
 	var dequeuedVal = this.arrayData[this.head]
 	this.cmd("CreateLabel", labDequeueValID,dequeuedVal, xpos, ypos);
-	this.cmd("Settext", this.arrayID[this.head], "");
+	this.cmd("SetText", this.arrayID[this.head], "");
 	this.cmd("Move", labDequeueValID,  QUEUE_ELEMENT_X, QUEUE_ELEMENT_Y);
 	this.cmd("Step");
 	

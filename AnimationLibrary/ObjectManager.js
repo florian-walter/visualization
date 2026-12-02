@@ -28,7 +28,7 @@
 // Object Manager
 //
 // Manage all of our animated objects.  Control any animated object should occur through
-// this interface (not language enforced, because enforcing such things in Javascript is 
+// this interface (not language enforced, because enforcing such things in JavaScript is
 // problematic.)
 //
 // This class is only accessed through:

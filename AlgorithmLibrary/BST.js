@@ -473,7 +473,7 @@ BST.prototype.treeDelete = function(tree, valueToDelete)
 			}
 			else // tree.left != null && tree.right != null
 			{
-				this.cmd("SetText", 0, "Node to delete has two childern.  \nFind largest node in left subtree.");									
+				this.cmd("SetText", 0, "Node to delete has two children.  \nFind largest node in left subtree.");
 				
 				this.highlightID = this.nextIndex;
 				this.nextIndex += 1;
@@ -562,7 +562,7 @@ BST.prototype.treeDelete = function(tree, valueToDelete)
 	}
 	else
 	{
-		this.cmd("SetText", 0, "Elemet "+valueToDelete+" not found, could not delete");
+		this.cmd("SetText", 0, "Element "+valueToDelete+" not found, could not delete");
 	}
 	
 }

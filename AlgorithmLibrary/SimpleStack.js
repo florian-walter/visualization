@@ -152,9 +152,9 @@ SimpleStack.prototype.pop = function(unused)
 		this.cmd("Step");
 		
 		// OPTIONAL:  We can do a little better with memory leaks in our own memory manager by
-		//            reclaiming this memory.  It is recommened that you *NOT* do this unless
+		//            reclaiming this memory.  It is recommended that you *NOT* do this unless
 		//            you really know what you are doing (memory management leads to tricky bugs!)
-		//            *and* you really need to (very long runnning visualizaitons, not common)
+		//            *and* you really need to (very long-running visualizations, not common)
 		//            Because this is a stack, we can reclaim memory easily.  Most of the time, this
 		//            is not the case, and can be dangerous.
 		// nextIndex = this.stackID[this.stackTop];
@@ -187,7 +187,7 @@ SimpleStack.prototype.enableUI = function(event)
 }
 
 ////////////////////////////////////////////////////////////
-// Script to start up your function, called from the webapge:
+// Script to start up your function, called from the webpage:
 ////////////////////////////////////////////////////////////
 
 var currentAlg;

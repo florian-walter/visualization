@@ -274,7 +274,7 @@ Search.prototype.setup = function()
     this.searchForBoxID = this.nextIndex++;
     this.searchForBoxLabel = this.nextIndex++;
     this.cmd("CreateRectangle",  this.searchForBoxID, "", EXTRA_FIELD_WIDTH, EXTRA_FIELD_HEIGHT,SEARCH_FOR_X, SEARCH_FOR_Y);
-    this.cmd("CreateLabel",  this.searchForBoxLabel,  "Seaching For  ", SEARCH_FOR_X, SEARCH_FOR_Y);
+    this.cmd("CreateLabel",  this.searchForBoxLabel,  "Searching For  ", SEARCH_FOR_X, SEARCH_FOR_Y);
     this.cmd("AlignLeft",   this.searchForBoxLabel, this.searchForBoxID);
 
     this.resultBoxID = this.nextIndex++;

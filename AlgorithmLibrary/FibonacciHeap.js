@@ -588,10 +588,10 @@ FibonacciHeap.prototype.fixAfterRemoveMin = function()
 		this.cmd("SetNull", degreeGraphic[i], 1);
 		this.cmd("CreateLabel", indexID[i], i,  FibonacciHeap.DEGREE_ARRAY_START_X + i * FibonacciHeap.DEGREE_ARRAY_ELEM_WIDTH, 
 				 FibonacciHeap.INDEGREE_ARRAY_START_Y - FibonacciHeap.DEGREE_ARRAY_ELEM_HEIGHT);
-		this.cmd("SetTextColod", indexID[i], FibonacciHeap.INDEX_COLOR);
+		this.cmd("SetTextColor", indexID[i], FibonacciHeap.INDEX_COLOR);
 	}
 	var tmp = this.treeRoot;
-	// When remving w/ 1 tree. this.treeRoot == null?
+	// When removing w/ 1 tree. this.treeRoot == null?
 	this.cmd("CreateLabel", tmpPtrID, "NextElem", this.treeRoot.x, FibonacciHeap.TMP_PTR_Y);
 	while (this.treeRoot != null)
 	{

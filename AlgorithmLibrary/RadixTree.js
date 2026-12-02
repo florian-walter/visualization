@@ -11,7 +11,7 @@
 // provided with the distribution.
 //
 // THIS SOFTWARE IS PROVIDED BY David Galles ``AS IS'' AND ANY EXPRESS OR IMPLIED
-// WARRANTIES, INCLUDING, BUT NOT LIIBTED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+// WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
 // FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL <COPYRIGHT HOLDER> OR
 // CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
 // CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
@@ -266,7 +266,7 @@ RadixTree.prototype.findCallback = function(event)
 RadixTree.prototype.findElement = function(findValue)
 {
 	this.commands = [];
-	this.cmd("SetText", 0, "Seaching for: ");
+	this.cmd("SetText", 0, "Searching for: ");
 	this.cmd("SetText", 1, findValue);
         this.cmd("AlignRight", 1, 0);
         this.cmd("Step");
@@ -312,7 +312,7 @@ RadixTree.prototype.doFind = function(tree, value)
 
             if (value.length > indexDifference)
             { 
-		this.cmd("SetText", 2, "Recusively search remaining string  \nin the '" +value.charAt(indexDifference) +  "' child");
+		this.cmd("SetText", 2, "Recursively search remaining string  \nin the '" +value.charAt(indexDifference) +  "' child");
                 this.cmd("Step");
                 this.cmd("SetHighlight", tree.graphicID , 0);
 		this.cmd("SetText", 1, value.substring(indexDifference));
@@ -618,7 +618,7 @@ RadixTree.prototype.addR = function(s, rt, startX, startY, wordIndex)
 
             if (s.length > indexDifference)
             { 
-		this.cmd("SetText", 2, "Recusively insert remaining string  \ninto the '" +s.charAt(indexDifference) +  "' child");
+		this.cmd("SetText", 2, "Recursively insert remaining string  \ninto the '" +s.charAt(indexDifference) +  "' child");
                 this.cmd("Step");
                 this.cmd("SetHighlight", rt.graphicID , 0);
 		this.cmd("SetText", 1, s.substring(indexDifference));
@@ -647,7 +647,7 @@ RadixTree.prototype.addR = function(s, rt, startX, startY, wordIndex)
 		this.cmd("Step")
 
 		this.cmd("Delete",  this.highlightID);
-		    // DO HIGHILIGHT CIRCLE THING HERE
+		    // DO HIGHLIGHT CIRCLE THING HERE
                 }
 		
 		

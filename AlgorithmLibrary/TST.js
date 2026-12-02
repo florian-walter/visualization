@@ -11,7 +11,7 @@
 // provided with the distribution.
 //
 // THIS SOFTWARE IS PROVIDED BY David Galles ``AS IS'' AND ANY EXPRESS OR IMPLIED
-// WARRANTIES, INCLUDING, BUT NOT LIIBTED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+// WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
 // FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL <COPYRIGHT HOLDER> OR
 // CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
 // CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
@@ -142,7 +142,7 @@ Ternary.prototype.cleanupAfterDelete = function(tree)
     else if (tree.center != null)
     {
         this.cmd("SetHighlight", tree.graphicID, 1);
-        this.cmd("SetText", 2, "Clerning up after delete ...\nTree has center child, no more cleanup required");
+        this.cmd("SetText", 2, "Cleaning up after delete ...\nTree has center child, no more cleanup required");
         this.cmd("step");
         this.cmd("SetText", 2, "");
         this.cmd("SetHighlight", tree.graphicID, 0);
@@ -151,7 +151,7 @@ Ternary.prototype.cleanupAfterDelete = function(tree)
     else if (tree.center == null && tree.right == null && tree.left == null && tree.isword == true)
     {
         this.cmd("SetHighlight", tree.graphicID, 1);
-        this.cmd("SetText", 2, "Clerning up after delete ...\nLeaf at end of word, no more cleanup required");
+        this.cmd("SetText", 2, "Cleaning up after delete ...\nLeaf at end of word, no more cleanup required");
         this.cmd("step");
         this.cmd("SetText", 2, "");
         this.cmd("SetHighlight", tree.graphicID, 0);
@@ -159,7 +159,7 @@ Ternary.prototype.cleanupAfterDelete = function(tree)
     }
     else if (tree.center == null && tree.left == null && tree.right == null)
     {
-        this.cmd("SetText", 2, "Clearning up after delete ...");
+        this.cmd("SetText", 2, "Cleaning up after delete ...");
         this.cmd("SetHighlight", tree.graphicID, 1);
         this.cmd("step");
         this.cmd("Delete", tree.graphicID);
@@ -531,7 +531,7 @@ Ternary.prototype.doFind = function(tree, s)
         var child = null;
         if (tree.nextChar == " ")
         {
-           this.cmd("SetText", 2, "Reached a leaf without a character, still have characeters left in search string \nString is not in the tree");
+           this.cmd("SetText", 2, "Reached a leaf without a character, still have characters left in search string \nString is not in the tree");
            this.cmd("Step");
            this.cmd("SetHighlightIndex", 1, -1);
            this.cmd("SetHighlight", tree.graphicID , 0);
@@ -746,7 +746,7 @@ Ternary.prototype.addR = function(s, tree)
 	    if (tree.nextChar > s.charAt(0))
 	    {
 		label = "<" + tree.nextChar;
-		this.cmd("SetText", 2, "Next character in stirng is < value stored at current node \n Making recursive call to left child passing in \"" + s+ "\"");
+		this.cmd("SetText", 2, "Next character in string is < value stored at current node \n Making recursive call to left child passing in \"" + s+ "\"");
 		tree.left = this.createIfNotExtant(tree, tree.left, label);
 		tree.left.parent = tree;
  	        this.resizeTree();
@@ -755,7 +755,7 @@ Ternary.prototype.addR = function(s, tree)
 	    else
 	    {
 		label = ">" + tree.nextChar;
-		this.cmd("SetText", 2, "Next character in stirng is > value stored at current node \n Making recursive call to right child passing in \"" + s + "\"");
+		this.cmd("SetText", 2, "Next character in string is > value stored at current node \n Making recursive call to right child passing in \"" + s + "\"");
 		tree.right= this.createIfNotExtant(tree, tree.right, label);
 		tree.right.parent = tree;
 		child = tree.right;

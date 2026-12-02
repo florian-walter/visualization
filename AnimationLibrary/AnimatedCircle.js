@@ -123,7 +123,7 @@ AnimatedCircle.prototype.draw = function(ctx)
                   this.textWidth = ctx.measureText(this.label).width;
                   this.highlightIndexDirty = false;
              }
-             if (this.highlightIndex != -1 && this.highlightIndex < this.label.length) //this.highlghtIndex < this.label.length)
+             if (this.highlightIndex != -1 && this.highlightIndex < this.label.length) //this.highlightIndex < this.label.length)
              {
                      var  startingXForHighlight = this.x - this.textWidth / 2;
     	             ctx.textAlign = 'left';
