@@ -511,10 +511,8 @@ function AnimationManager(objectManager)
 
 	this.parseBool = function(str)
 	{
-		var uppercase = str.toUpperCase();
-		var returnVal =  !(uppercase == "False" || uppercase == "f" || uppercase == " 0" || uppercase == "0" || uppercase == "");
-		return returnVal;
-
+		const uppercase = str.toUpperCase();
+		return !(uppercase == "False" || uppercase == "f" || uppercase == " 0" || uppercase == "0" || uppercase == "");
 	}
 
 	this.parseColor = function(clr)

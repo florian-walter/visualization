@@ -213,8 +213,7 @@ Search.prototype.disableUI = function(event)
 
 
 Search.prototype.getIndexX = function(index) {
-    var xpos = (index  % ARRAY_ELEMS_PER_LINE) * ARRAY_ELEM_WIDTH + ARRAY_START_X;
-    return xpos;
+    return (index  % ARRAY_ELEMS_PER_LINE) * ARRAY_ELEM_WIDTH + ARRAY_START_X;
 }
 
 
@@ -222,8 +221,7 @@ Search.prototype.getIndexY = function(index) {
     if (index == -1) {
        index = 0;
     }
-    var ypos = Math.floor(index / ARRAY_ELEMS_PER_LINE) * ARRAY_LINE_SPACING +  ARRAY_START_Y +  ARRAY_ELEM_HEIGHT;
-     return ypos;
+    return Math.floor(index / ARRAY_ELEMS_PER_LINE) * ARRAY_LINE_SPACING +  ARRAY_START_Y +  ARRAY_ELEM_HEIGHT;
 }
 
 Search.prototype.setup = function()

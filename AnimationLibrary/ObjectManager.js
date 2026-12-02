@@ -137,8 +137,7 @@ function ObjectManager()
 		{
   	            throw "addHighlightCircleObject:Object with same ID (" + String(objectID) + ") already Exists!"
 		}
-		var newNode = new HighlightCircle(objectID, objectColor, radius)
-		this.Nodes[objectID] = newNode;		
+		this.Nodes[objectID] = new HighlightCircle(objectID, objectColor, radius)
 	}
 	
 	this.setEdgeAlpha = function(fromID, toID, alphaVal)
@@ -545,8 +544,7 @@ function ObjectManager()
 			{
 				throw "addCircleObject:Object with same ID (" + String(objectID) + ") already Exists!"
 			}
-			var newNode = new AnimatedCircle(objectID, objectLabel);
-			this.Nodes[objectID] = newNode;
+			this.Nodes[objectID] = new AnimatedCircle(objectID, objectLabel);
 	}
 	
 	this.getNodeX = function(nodeID)
@@ -770,9 +768,13 @@ function ObjectManager()
 		{
 			throw new Error("addLabelObject: Object Already Exists!");
 		}
-		
-		var newLabel = new AnimatedLabel(objectID, objectLabel, centering, this.getTextWidth(objectLabel),this.ctx);
-		this.Nodes[objectID] = newLabel;
+		this.Nodes[objectID] = new AnimatedLabel(
+			objectID,
+			objectLabel,
+			centering,
+			this.getTextWidth(objectLabel),
+			this.ctx
+		);
 	}
 	
 		
@@ -783,8 +785,18 @@ function ObjectManager()
 			throw new Error("addLinkedListObject:Object with same ID already Exists!");
 			return;
 		}
-		var newNode  = new AnimatedLinkedList(objectID, nodeLabel, width, height, linkPer, verticalOrientation, linkPosEnd, numLabels, backgroundColor, foregroundColor);
-		this.Nodes[objectID] = newNode;
+		this.Nodes[objectID] = new AnimatedLinkedList(
+			objectID,
+			nodeLabel,
+			width,
+			height,
+			linkPer,
+			verticalOrientation,
+			linkPosEnd,
+			numLabels,
+			backgroundColor,
+			foregroundColor
+		);
 	}
 	
 	 
@@ -807,9 +819,14 @@ function ObjectManager()
 		 {
 			 throw "addBTreeNode:Object with same ID already Exists!";
 		 }
-
-		 var newNode = new AnimatedBTreeNode(objectID,widthPerElem, height, numElems, backgroundColor, foregroundColor);
-		 this.Nodes[objectID] = newNode;
+		 this.Nodes[objectID] = new AnimatedBTreeNode(
+			 objectID,
+			 widthPerElem,
+			 height,
+			 numElems,
+			 backgroundColor,
+			 foregroundColor
+		 );
 	 }
 	
 	 this.addRectangleObject = function(objectID,nodeLabel, width, height, xJustify , yJustify , backgroundColor, foregroundColor)
@@ -818,9 +835,16 @@ function ObjectManager()
 		 {
 			 throw new Error("addRectangleObject:Object with same ID already Exists!");
 		 }
-		 var newNode = new AnimatedRectangle(objectID, nodeLabel, width, height, xJustify, yJustify, backgroundColor, foregroundColor);
-		 this.Nodes[objectID] = newNode;
-		 
+		 this.Nodes[objectID] = new AnimatedRectangle(
+			 objectID,
+			 nodeLabel,
+			 width,
+			 height,
+			 xJustify,
+			 yJustify,
+			 backgroundColor,
+			 foregroundColor
+		 );
 	 }
 	 
 	 
