@@ -161,7 +161,7 @@ ChangeCoordinate3D.VERTEX_HEIGHT = ChangeCoordinate3D.VERTEX_WIDTH;
 
 ChangeCoordinate3D.prototype.init = function(am, w, h)
 {
-	var sc = ChangeCoordinate3D.superclass.init.call(this, am, w, h);
+	ChangeCoordinate3D.superclass.init.call(this, am, w, h);
 	this.rowMajor = true;
 	this.posYUp = true;
 	this.rotateFirst = true;

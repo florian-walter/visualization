@@ -90,7 +90,7 @@ RotateTranslate2D.VERTEX_HEIGHT = RotateTranslate2D.VERTEX_WIDTH;
 
 RotateTranslate2D.prototype.init = function(am, w, h)
 {
-	var sc = RotateTranslate2D.superclass.init.call(this, am, w, h);
+	RotateTranslate2D.superclass.init.call(this, am, w, h);
 	this.rowMajor = true;
 	this.posYUp = true;
 	this.rotateFirst = true;

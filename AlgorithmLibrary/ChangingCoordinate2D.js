@@ -129,7 +129,7 @@ ChangeCoordinate2D.VERTEX_HEIGHT = ChangeCoordinate2D.VERTEX_WIDTH;
 
 ChangeCoordinate2D.prototype.init = function(am, w, h)
 {
-	var sc = ChangeCoordinate2D.superclass.init.call(this, am, w, h);
+	ChangeCoordinate2D.superclass.init.call(this, am, w, h);
 	this.rowMajor = true;
 	this.posYUp = true;
 	this.rotateFirst = true;

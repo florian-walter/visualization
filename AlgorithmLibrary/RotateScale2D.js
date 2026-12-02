@@ -84,7 +84,7 @@ RotateScale2D.VERTEX_HEIGHT = RotateScale2D.VERTEX_WIDTH;
 
 RotateScale2D.prototype.init = function(am, w, h)
 {
-	var sc = RotateScale2D.superclass.init.call(this, am, w, h);
+	RotateScale2D.superclass.init.call(this, am, w, h);
 	this.rowMajor = true;
 	this.posYUp = true;
 	this.rotateFirst = true;

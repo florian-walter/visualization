@@ -123,7 +123,7 @@ RotateScale3D.VERTEX_HEIGHT = RotateScale3D.VERTEX_WIDTH;
 
 RotateScale3D.prototype.init = function(am, w, h)
 {
-	var sc = RotateScale3D.superclass.init.call(this, am, w, h);
+	RotateScale3D.superclass.init.call(this, am, w, h);
 	this.cameraTransform = RotateScale3D.CAMERA_TRANSFORM;
 // 	this.cameraTransform = this.multiply(RotateScale3D.CAMERA_TRANSFORM1, RotateScale3D.CAMERA_TRANSFORM2);
 	

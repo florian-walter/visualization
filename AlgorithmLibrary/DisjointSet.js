@@ -55,7 +55,7 @@ DisjointSet.superclass = Algorithm.prototype;
 
 DisjointSet.prototype.init = function(am, w, h)
 {
-	var sc = DisjointSet.superclass.init.call(this, am, w, h);
+	DisjointSet.superclass.init.call(this, am, w, h);
 	this.addControls();
 
 	this.commands = [];
